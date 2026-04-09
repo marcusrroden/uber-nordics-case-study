@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales & Partnerships Manager — Panel Interview Exercise</title>
+  <style>
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --grey-50: #f7f7f7;
+      --grey-100: #efefef;
+      --grey-200: #e0e0e0;
+      --grey-400: #b0b0b0;
+      --grey-600: #6b6b6b;
+      --grey-800: #2a2a2a;
+      --green: #06C167;
+      --green-dark: #049a51;
+      --green-light: #eafaf2;
+      --blue: #276EF1;
+      --blue-light: #eef3fe;
+      --amber: #e6a817;
+      --amber-light: #fef9ee;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--grey-50);
+      color: var(--black);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--black);
+      color: var(--white);
+      padding: 72px 40px 56px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--grey-400);
+      margin-bottom: 36px;
+    }
+
+    .hero-note {
+      display: inline-flex;
+      gap: 32px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      padding: 12px 28px;
+      font-size: 13px;
+      color: var(--grey-400);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-note span { color: var(--white); font-weight: 600; }
+
+    /* ── LAYOUT ── */
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── INTRO BLOCK ── */
+    .intro-block {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 20px;
+      padding: 40px 44px;
+      margin: 48px 0 0;
+    }
+
+    .intro-block p {
+      font-size: 16px;
+      color: var(--grey-800);
+      margin-bottom: 12px;
+    }
+
+    .intro-block p:last-of-type { margin-bottom: 0; }
+
+    .intro-block .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--grey-400);
+      margin-bottom: 20px;
+    }
+
+    /* ── INTERESTS LIST ── */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .interest-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--grey-50);
+      border: 1px solid var(--grey-100);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--grey-800);
+      line-height: 1.4;
+    }
+
+    .interest-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* ── FORMAT NOTE ── */
+    .format-note {
+      background: var(--green-light);
+      border: 1px solid rgba(6,193,103,0.25);
+      border-radius: 12px;
+      padding: 16px 22px;
+      font-size: 14px;
+      color: var(--green-dark);
+      margin-top: 28px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .format-note strong { font-weight: 700; }
+
+    /* ── PART DIVIDER ── */
+    .part-divider {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 56px 0 32px;
+    }
+
+    .part-divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--grey-200);
+    }
+
+    .part-pill {
+      background: var(--black);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-heading {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .section-intro {
+      font-size: 15px;
+      color: var(--grey-600);
+      margin-bottom: 24px;
+      max-width: 620px;
+    }
+
+    /* ── OPPORTUNITY SECTORS ── */
+    .sectors-header {
+      font-size: 14px;
+      color: var(--grey-600);
+      margin-bottom: 14px;
+    }
+
+    .sectors-header strong {
+      color: var(--black);
+    }
+
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .sector-tag {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--grey-800);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sector-tag::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--grey-400);
+      flex-shrink: 0;
+    }
+
+    .instinct-note {
+      font-size: 14px;
+      color: var(--grey-600);
+      font-style: italic;
+      border-left: 3px solid var(--green);
+      padding-left: 16px;
+      margin-top: 8px;
+    }
+
+    /* ── DEFINE OPPORTUNITY ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .box {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .box-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--grey-400);
+      margin-bottom: 16px;
+    }
+
+    .box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .box ul li {
+      font-size: 14px;
+      color: var(--grey-800);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--grey-100);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .box ul li:last-child { border-bottom: none; }
+
+    .box ul li::before {
+      content: '→';
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── QUESTIONS ── */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .question-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+
+    .q-index {
+      width: 28px;
+      height: 28px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .question-row p {
+      font-size: 15px;
+      color: var(--grey-800);
+      padding-top: 3px;
+    }
+
+    .evidence-note {
+      font-size: 14px;
+      color: var(--grey-600);
+      font-style: italic;
+      margin-top: 16px;
+      border-left: 3px solid var(--blue);
+      padding-left: 16px;
+    }
+
+    /* ── PITCH / IMPACT ── */
+    .bullet-card {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+
+    .bullet-card p.intro-text {
+      font-size: 15px;
+      color: var(--grey-600);
+      margin-bottom: 20px;
+    }
+
+    .bullet-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .bullet-card ul li {
+      font-size: 14px;
+      color: var(--grey-800);
+      padding: 9px 0;
+      border-bottom: 1px solid var(--grey-100);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.5;
+    }
+
+    .bullet-card ul li:last-child { border-bottom: none; }
+
+    .bullet-card ul li::before {
+      content: '●';
+      color: var(--green);
+      font-size: 8px;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .bold-note {
+      background: var(--amber-light);
+      border: 1px solid rgba(230,168,23,0.3);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--amber);
+      font-weight: 600;
+      margin-top: 16px;
+    }
+
+    .precision-note {
+      background: var(--blue-light);
+      border: 1px solid rgba(39,110,241,0.2);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--blue);
+      font-weight: 600;
+      margin-top: 16px;
+    }
+
+    /* ── IMPACT TABLE ── */
+    .impact-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* ── PROCUREMENT ── */
+    .proc-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .proc-card {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .proc-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--grey-400);
+      margin-bottom: 10px;
+    }
+
+    .proc-card p {
+      font-size: 14px;
+      color: var(--grey-800);
+      line-height: 1.5;
+    }
+
+    .momentum-note {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 16px 22px;
+      font-size: 14px;
+      margin-top: 16px;
+    }
+
+    .momentum-note strong { color: var(--green); }
+
+    /* ── PART 2 INTRO ── */
+    .part2-intro {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 32px;
+    }
+
+    .part2-intro p {
+      font-size: 15px;
+      color: var(--grey-800);
+      margin-bottom: 10px;
+    }
+
+    .part2-intro .mandate {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--black);
+      margin-top: 6px;
+    }
+
+    .part2-intro .not-theoretical {
+      font-size: 14px;
+      color: var(--grey-600);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    /* ── MONTH BLOCKS ── */
+    .month-block {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .month-header {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--grey-100);
+      background: var(--grey-50);
+    }
+
+    .month-badge {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 10px 20px;
+      text-align: center;
+    }
+
+    .month-badge .m-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--grey-400);
+      display: block;
+    }
+
+    .month-badge .m-num {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: var(--green);
+      line-height: 1;
+      display: block;
+    }
+
+    .month-title h3 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .month-title .expect {
+      font-size: 13px;
+      color: var(--green-dark);
+      font-weight: 600;
+      background: var(--green-light);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .month-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .month-plan, .month-deliverables {
+      padding: 28px 32px;
+    }
+
+    .month-plan {
+      border-right: 1px solid var(--grey-100);
+    }
+
+    .month-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--grey-400);
+      margin-bottom: 14px;
+    }
+
+    .month-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .month-list li {
+      font-size: 14px;
+      color: var(--grey-800);
+      padding: 7px 0;
+      border-bottom: 1px solid var(--grey-100);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .month-list li:last-child { border-bottom: none; }
+
+    .month-list li::before {
+      content: '✓';
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .deliverables-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .deliverables-list li {
+      font-size: 14px;
+      color: var(--grey-800);
+      padding: 7px 0;
+      border-bottom: 1px solid var(--grey-100);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .deliverables-list li:last-child { border-bottom: none; }
+
+    .deliverables-list li::before {
+      content: '→';
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .month-foot-note {
+      padding: 14px 32px;
+      border-top: 1px solid var(--grey-100);
+      font-size: 13px;
+      color: var(--grey-600);
+      font-style: italic;
+    }
+
+    /* ── EVALUATE ── */
+    .evaluate-block {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .evaluate-header {
+      background: var(--black);
+      color: var(--white);
+      padding: 24px 32px;
+    }
+
+    .evaluate-header p {
+      font-size: 14px;
+      color: var(--grey-400);
+      margin-bottom: 6px;
+    }
+
+    .evaluate-header h3 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .eval-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+    }
+
+    .eval-item {
+      padding: 22px 26px;
+      border-right: 1px solid var(--grey-100);
+      border-bottom: 1px solid var(--grey-100);
+      font-size: 14px;
+      color: var(--grey-800);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .eval-item::before {
+      content: '●';
+      color: var(--green);
+      font-size: 8px;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    /* ── MONTH 6 ABILITY ── */
+    .ability-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--grey-100);
+    }
+
+    .ability-item {
+      padding: 18px 22px;
+      border-right: 1px solid var(--grey-100);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--grey-800);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ability-item:last-child { border-right: none; }
+
+    .ability-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* ── CLOSING ── */
+    .closing {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 52px 44px;
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    .closing p.main {
+      font-size: clamp(17px, 2.5vw, 24px);
+      font-weight: 700;
+      line-height: 1.5;
+      max-width: 640px;
+      margin: 0 auto 20px;
+    }
+
+    .closing p.sign-off {
+      font-size: 15px;
+      color: var(--grey-400);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .two-col, .impact-split, .month-body { grid-template-columns: 1fr; }
+      .month-plan { border-right: none; border-bottom: 1px solid var(--grey-100); }
+      .ability-strip { grid-template-columns: 1fr 1fr; }
+      .hero-note { gap: 16px; }
+      .intro-block { padding: 28px 24px; }
+      .month-header { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Panel Interview Exercise</div>
+    <h1>Sales &amp; Partnerships Manager<br>Uber Health &amp; Transit (Nordics)</h1>
+    <p class="hero-sub">Sales &amp; Partnerships Manager – Uber Health &amp; Transit (Nordics)</p>
+    <div class="hero-note">
+      <div>Format: <span>Executive-level presentation</span></div>
+      <div>Length: <span>15–20 slides max</span></div>
+      <div>Principle: <span>Clarity and focus over volume</span></div>
+    </div>
+  </div>
+
+  <div class="page">
+
+    <!-- INTRO -->
+    <div class="intro-block">
+      <div class="label">Introduction</div>
+      <p>Congratulations on reaching this stage of the interview process.</p>
+      <p>This case study is designed to simulate the type of strategic and commercial challenges you would be expected to lead in this role.</p>
+      <p style="margin-top:8px; font-weight:600; font-size:15px;">We are particularly interested in:</p>
+      <div class="interests-grid">
+        <div class="interest-item">Your understanding of the Nordic healthcare and public transport markets</div>
+        <div class="interest-item">Your ability to identify high-value commercial opportunities</div>
+        <div class="interest-item">Your ability to quantify impact</div>
+        <div class="interest-item">Your business development and sales strategy</div>
+        <div class="interest-item">Your bias toward action and deal velocity</div>
+        <div class="interest-item">Your ability to drive both short-term wins and long-term structural partnerships</div>
+      </div>
+      <div class="format-note">
+        <strong>Show us how you think.</strong>&nbsp; Clarity and focus matter more than volume.
+      </div>
+    </div>
+
+    <!-- PART 1 DIVIDER -->
+    <div class="part-divider">
+      <div class="part-divider-line"></div>
+      <div class="part-pill">Part 1 — Executive Opportunity &amp; Pitch</div>
+      <div class="part-divider-line"></div>
+    </div>
+
+    <!-- STRATEGIC OPPORTUNITY IDENTIFICATION -->
+    <div class="section">
+      <div class="section-heading">Strategic Opportunity Identification</div>
+      <p class="section-intro">Rather than responding to a predefined scenario, we would like you to define the opportunity yourself.</p>
+      <p class="section-intro">Identify a high-potential commercial opportunity in the Nordic region where <strong>Uber Health</strong>, and/or <strong>Uber Transit</strong> could unlock measurable system value.</p>
+
+      <p class="sectors-header">This opportunity could sit within:</p>
+      <div class="sectors-grid">
+        <div class="sector-tag">Regional healthcare systems</div>
+        <div class="sector-tag">Hospital discharge processes</div>
+        <div class="sector-tag">Non-emergency medical transport (NEMT)</div>
+        <div class="sector-tag">Municipal social care transport</div>
+        <div class="sector-tag">Paratransit services</div>
+        <div class="sector-tag">Public Transport Authorities</div>
+        <div class="sector-tag">Accessibility and mobility inclusion programmes</div>
+        <div class="sector-tag">Or a convergence of health and public transport</div>
+      </div>
+      <p class="instinct-note">We are deliberately not narrowing the focus. We want to see your commercial instinct.</p>
+    </div>
+
+    <!-- DEFINE THE OPPORTUNITY -->
+    <div class="section">
+      <div class="section-heading">Define the Opportunity</div>
+
+      <div class="two-col" style="margin-bottom:20px;">
+        <div class="box">
+          <div class="box-label">Choose</div>
+          <ul>
+            <li>A specific Nordic country</li>
+            <li>A specific target organisation (named if possible)</li>
+            <li>A defined problem worth solving</li>
+          </ul>
+        </div>
+        <div class="box">
+          <div class="box-label">Explain clearly</div>
+          <div class="questions-list">
+            <div class="question-row"><div class="q-index">1</div><p>What is structurally broken or inefficient?</p></div>
+            <div class="question-row"><div class="q-index">2</div><p>Why does this problem persist?</p></div>
+            <div class="question-row"><div class="q-index">3</div><p>Why now?</p></div>
+            <div class="question-row"><div class="q-index">4</div><p>Why is this commercially meaningful?</p></div>
+            <div class="question-row"><div class="q-index">5</div><p>Why is Uber positioned to solve it?</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="evidence-note">We are looking for evidence that you understand the Nordic health and transit ecosystem — not generic assumptions.</p>
+    </div>
+
+    <!-- DELIVER AN EXECUTIVE PITCH -->
+    <div class="section">
+      <div class="section-heading">Deliver an Executive Pitch</div>
+      <div class="bullet-card">
+        <p class="intro-text">Prepare a short executive-level pitch as if presenting to a decision-making body (e.g. Health Director, PTA CEO, Municipal Director, Regional Board).</p>
+        <p style="font-size:14px; font-weight:600; color: var(--grey-800); margin-bottom:14px;">Your pitch should:</p>
+        <ul>
+          <li>Define the problem in financial and operational terms</li>
+          <li>Show how transport contributes to inefficiency or cost</li>
+          <li>Position Uber Health and/or Uber Transit as a differentiated solution</li>
+          <li>Demonstrate why Uber is not simply another transport provider</li>
+          <li>Clearly articulate measurable system impact</li>
+        </ul>
+        <div class="bold-note">Bold thinking grounded in reality is encouraged.</div>
+      </div>
+    </div>
+
+    <!-- QUANTIFY THE IMPACT -->
+    <div class="section">
+      <div class="section-heading">Quantify the Impact</div>
+      <div class="impact-split">
+        <div class="bullet-card">
+          <p style="font-size:14px; font-weight:600; color: var(--grey-800); margin-bottom:14px;">Provide directional estimates for:</p>
+          <ul>
+            <li>Cost savings or cost avoidance</li>
+            <li>Released capacity (e.g. bed days, admin time, vehicle utilisation)</li>
+            <li>Throughput improvements</li>
+            <li>Reduction in paratransit or transport spend</li>
+            <li>Operational efficiency gains</li>
+          </ul>
+        </div>
+        <div class="bullet-card">
+          <p style="font-size:14px; font-weight:600; color: var(--grey-800); margin-bottom:14px;">Clearly state:</p>
+          <ul>
+            <li>Your assumptions</li>
+            <li>What you would validate in discovery</li>
+          </ul>
+          <div class="precision-note">We are evaluating commercial reasoning, not precision.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROCUREMENT & DEAL STRATEGY -->
+    <div class="section">
+      <div class="section-heading">Procurement &amp; Deal Strategy</div>
+      <p class="section-intro">Explain:</p>
+      <div class="proc-cards">
+        <div class="proc-card">
+          <div class="proc-card-label">Route</div>
+          <p>Whether this requires a pilot, innovation route, framework, or formal tender</p>
+        </div>
+        <div class="proc-card">
+          <div class="proc-card-label">Specification</div>
+          <p>How you would influence specification design</p>
+        </div>
+        <div class="proc-card">
+          <div class="proc-card-label">Differentiation</div>
+          <p>How you would avoid being commoditised in a price-only bid</p>
+        </div>
+        <div class="proc-card">
+          <div class="proc-card-label">Velocity</div>
+          <p>How you would increase deal velocity</p>
+        </div>
+      </div>
+      <div class="momentum-note">We are particularly interested in how you <strong>create momentum rather than wait for procurement cycles.</strong></div>
+    </div>
+
+    <!-- PART 2 DIVIDER -->
+    <div class="part-divider">
+      <div class="part-divider-line"></div>
+      <div class="part-pill">Part 2 — 1 / 3 / 6 Month Commercial Action Plan</div>
+      <div class="part-divider-line"></div>
+    </div>
+
+    <!-- PART 2 INTRO -->
+    <div class="part2-intro">
+      <p>Assume you are hired into this role tomorrow.</p>
+      <p>You are responsible for generating new business across the Nordics within <strong>Uber Health &amp; Uber Transit.</strong></p>
+      <p class="mandate">Your mandate is to create both short-term revenue and long-term structural contracts.</p>
+      <p class="not-theoretical">This is not theoretical. We are looking for commercial outcomes.</p>
+    </div>
+
+    <!-- MONTH 1 -->
+    <div class="month-block">
+      <div class="month-header">
+        <div class="month-badge">
+          <span class="m-label">Month</span>
+          <span class="m-num">1</span>
+        </div>
+        <div class="month-title">
+          <h3>Market Penetration &amp; Pipeline Creation</h3>
+          <span class="expect">By Day 30, we expect visible momentum.</span>
+        </div>
+      </div>
+      <div class="month-body">
+        <div class="month-plan">
+          <div class="month-section-label">Your plan should include</div>
+          <ul class="month-list">
+            <li>A prioritised country strategy with rationale</li>
+            <li>A defined target account list (15–20 named accounts)</li>
+            <li>Segmentation logic</li>
+            <li>Identified live or upcoming tenders</li>
+            <li>Early discovery meetings secured</li>
+            <li>Defined value hypotheses for top 5 accounts</li>
+          </ul>
+        </div>
+        <div class="month-deliverables">
+          <div class="month-section-label">Deliverables by Day 30</div>
+          <ul class="deliverables-list">
+            <li>Number of qualified opportunities</li>
+            <li>Number of senior-level meetings secured</li>
+            <li>At least one defined pilot or innovation pathway discussion</li>
+          </ul>
+        </div>
+      </div>
+      <div class="month-foot-note">We are testing your ability to create motion quickly.</div>
+    </div>
+
+    <!-- MONTH 3 -->
+    <div class="month-block">
+      <div class="month-header">
+        <div class="month-badge">
+          <span class="m-label">Month</span>
+          <span class="m-num">3</span>
+        </div>
+        <div class="month-title">
+          <h3>Active Pipeline &amp; Early Wins</h3>
+          <span class="expect">By Day 90, we expect traction.</span>
+        </div>
+      </div>
+      <div class="month-body">
+        <div class="month-plan">
+          <div class="month-section-label">Your plan should include</div>
+          <ul class="month-list">
+            <li>Active opportunities across multiple stages</li>
+            <li>At least one live pilot OR formal RFP participation</li>
+            <li>Structured account plans for top strategic accounts</li>
+            <li>Defined gross bookings forecast for H2</li>
+            <li>Multi-threaded engagement within priority accounts</li>
+            <li>Internal cross-functional alignment (legal, policy, ops)</li>
+          </ul>
+        </div>
+        <div class="month-deliverables">
+          <div class="month-section-label">Deliverables by Day 90</div>
+          <ul class="deliverables-list">
+            <li>Number of pilots launched</li>
+            <li>Clear path to first closed deal</li>
+            <li>Forecast accuracy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="month-foot-note">We are looking for progression — not just meetings.</div>
+    </div>
+
+    <!-- MONTH 6 -->
+    <div class="month-block">
+      <div class="month-header">
+        <div class="month-badge">
+          <span class="m-label">Month</span>
+          <span class="m-num">6</span>
+        </div>
+        <div class="month-title">
+          <h3>Revenue &amp; Structural Positioning</h3>
+          <span class="expect">By Month 6, we expect measurable commercial impact.</span>
+        </div>
+      </div>
+      <div class="month-body">
+        <div class="month-plan">
+          <div class="month-section-label">Your plan should include</div>
+          <ul class="month-list">
+            <li>Closed-won contracts</li>
+            <li>Pilots converting to scaled agreements</li>
+            <li>Multi-country expansion logic</li>
+            <li>Defined 12-month gross bookings outlook</li>
+            <li>Clear account expansion strategy</li>
+          </ul>
+        </div>
+        <div class="month-deliverables">
+          <div class="month-section-label">Deliverables by Month 6</div>
+          <ul class="deliverables-list">
+            <li>Pipeline coverage ratio (3–5x target)</li>
+            <li>Number of live contracts</li>
+            <li>Number of active municipalities / regions / PTAs onboarded</li>
+          </ul>
+        </div>
+      </div>
+      <div style="border-top: 1px solid var(--grey-100);">
+        <p style="padding: 14px 32px 0; font-size:13px; font-weight:600; color: var(--grey-600);">We are evaluating whether you can:</p>
+        <div class="ability-strip">
+          <div class="ability-item">Create velocity</div>
+          <div class="ability-item">Close business</div>
+          <div class="ability-item">Build defensible positioning</div>
+          <div class="ability-item">Drive regional scale</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHAT WE ARE EVALUATING -->
+    <div class="evaluate-block">
+      <div class="evaluate-header">
+        <p>Across this exercise, we are assessing:</p>
+        <h3>What We Are Evaluating</h3>
+      </div>
+      <div class="eval-grid">
+        <div class="eval-item">Depth of Nordic healthcare and transit understanding</div>
+        <div class="eval-item">Ability to identify asymmetric opportunity</div>
+        <div class="eval-item">Commercial sharpness</div>
+        <div class="eval-item">Quantitative reasoning</div>
+        <div class="eval-item">Procurement navigation capability</div>
+        <div class="eval-item">Deal velocity mindset</div>
+        <div class="eval-item">Executive communication clarity</div>
+        <div class="eval-item">Personal drive and ownership</div>
+      </div>
+    </div>
+
+    <!-- CLOSING -->
+    <div class="closing">
+      <p class="main">We are looking for someone who can think strategically, execute tactically, and create momentum in complex public-sector environments.</p>
+      <p class="sign-off">Good luck — we look forward to seeing how you approach this challenge.</p>
+    </div>
+
+  </div><!-- /page -->
+
+</body>
+</html>
